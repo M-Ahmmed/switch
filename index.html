@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0B10">
+<meta name="description" content=" ">
+<title>Ushno</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-bg="dark">
+
+<canvas id="aura" aria-hidden="true"></canvas>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="cone" aria-hidden="true"></div>
+<div id="ceiling" aria-hidden="true">
+  <div class="rig"><div class="swing">
+    <i class="halo"></i>
+    <svg class="bulb" viewBox="-40 0 80 160">
+      <path class="cord" d="M0 -40 V70"/>
+      <rect class="cap" x="-12" y="66" width="24" height="24" rx="4"/>
+      <path class="ridge" d="M-12 74 H12 M-12 81 H12"/>
+      <path class="glass" d="M-10 90 H10 C10 100 25 106 25 124 A25 25 0 0 1 -25 124 C-25 106 -10 100 -10 90 Z"/>
+      <path class="fil" d="M-6 92 V108 Q-4.5 115 -1.5 108 Q0 104 1.5 108 Q4.5 115 6 108 V92"/>
+      <path class="glint" d="M-15 118 Q-15 108 -8 104"/>
+    </svg>
+    <button class="bulb-hit" tabindex="-1" aria-hidden="true"></button>
+  </div></div>
+</div>
+<div id="wash" aria-hidden="true"></div>
+
+<main id="deck" aria-live="polite"></main>
+
+<div id="grain" aria-hidden="true"></div>
+<p id="brand" aria-hidden="true">USHNO</p>
+<p id="count" aria-hidden="true">01/14</p>
+<p id="hint" aria-hidden="true">tap →</p>
+<button id="sound" aria-label="Mute music" hidden><i></i><i></i><i></i><i></i></button>
+
+<script src="js/content.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
