@@ -84,14 +84,19 @@ window.STORY = {
   /* 09 — that Instagram reel */
   insta: {
     kicker: "Once, on Instagram:",
-    contact: "Ushno",
-    reel: "एक औरत आखिर क्या चाहती है?",
-    reelLabel: "Reel",
+    name: "Jannat Ushno",
+    handle: "__ushno__",
+    // the reel I sent her (its caption, line by line, as it appears on the video)
+    reel: "Ek Aurat aakhir kya\nChahti hai ??\nKyu na aaj ye ek\nAurat se hi puch liya\njaye,\nToh bataye kya\nChahti hai aap ?",
+    replied: "Replied to you",
+    // her replies; "react" is the reaction under a message
     replies: [
-      "Char-panchta gari, tinta bari, prochur taka, desh-bidesh ghurbo, loving man, bhodro polapan, shustho baba-ma-bhai.",
-      "Sounds like a gold digger, right?",
-      "Actually, I was just kidding. I don't want any of that. I just want Abbu and Ammu to stay well. That's all I want.",
+      { text: "4/5 ta gari\n3 ta bari\nProchur taka\nDesh bdesh ghurbo\nLoving man\nVodro polapan\nShustho baba ma bhai", react: "❤️" },
+      { text: "Sounds gold digger?", react: "😂" },
+      { text: "Actually, I was just kidding." },
+      { text: "I don't want any of that. I just want Abbu and Ammu to stay well. That's all I want." },
     ],
+    placeholder: "Message...",
   },
 
   /* 10 — the gold digger test */

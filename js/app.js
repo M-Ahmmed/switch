@@ -21,7 +21,24 @@
     sunset: ["photos/sunset-hair.jpg", "387/631"],
     soft: ["photos/soft-closeup.jpg", "477/638"],
   };
-  Object.values(PH).forEach(([src]) => { const i = new Image(); i.src = src; });
+  // page 9: her Instagram avatar and the reel I sent her (a frame from it, caption drawn on top)
+  const AV = "photos/avatar.jpg", REEL = "photos/reel-hamster.jpg";
+  [...Object.values(PH).map((p) => p[0]), AV, REEL].forEach((src) => { const i = new Image(); i.src = src; });
+  const ico = (d, cls = "") => '<svg class="ic ' + cls + '" viewBox="0 0 24 24" aria-hidden="true">' + d + "</svg>";
+  const IC = {
+    back: ico('<path d="M20.5 12H4M10.5 5.5 4 12l6.5 6.5"/>', "back"),
+    vibe: ico('<circle cx="10" cy="13" r="7.5"/><path d="M14.6 5.6A7.5 7.5 0 0 1 21.4 12.4"/><circle cx="7.6" cy="11.6" r=".9" class="f"/><circle cx="12.4" cy="11.6" r=".9" class="f"/><path d="M7.3 15.2c1.5 1.6 3.9 1.6 5.4 0"/>'),
+    video: ico('<rect x="2.5" y="6" width="13.5" height="12" rx="3.2"/><path d="M16 10.6 21.5 7.5v9L16 13.4"/>'),
+    flag: ico('<path d="M5 21.5V3.5h13.5l-2.6 4.6 2.6 4.6H5"/>'),
+    cam: ico('<path d="M4 8.5h3.2l1.6-2.5h6.4l1.6 2.5H20v10H4z"/><circle cx="12" cy="13.2" r="3.3"/>'),
+    mic: ico('<rect x="8.6" y="3" width="6.8" height="11.4" rx="3.4"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>'),
+    gal: ico('<rect x="3" y="3" width="18" height="18" rx="4.5"/><circle cx="8.6" cy="8.6" r="1.6"/><path d="m3.5 17.5 5.2-5.2 4.8 4.8 2.4-2.4 4.6 4.6"/>'),
+    stk: ico('<path d="M21 12.5V7.5A4.5 4.5 0 0 0 16.5 3h-9A4.5 4.5 0 0 0 3 7.5v9A4.5 4.5 0 0 0 7.5 21h5z"/><path d="M21 12.5h-4a4.5 4.5 0 0 0-4.5 4.5v4"/><path d="M8 13.5c1.2 1.3 3.4 1.3 4.6 0"/><circle cx="8.8" cy="9" r=".9" class="f"/><circle cx="14.2" cy="9" r=".9" class="f"/>'),
+    plus: ico('<circle cx="12" cy="12" r="9"/><path d="M12 7.8v8.4M7.8 12h8.4"/>'),
+    send: ico('<path d="M21.5 2.8 2.6 9.9l7.7 3.4L21.5 2.8 13.9 21.2l-3.6-7.9"/>'),
+    cut: ico('<circle cx="6.2" cy="17.6" r="2.7"/><circle cx="14.6" cy="17.6" r="2.7"/><path d="M7.8 15.4 14 5.5M13 15.4 9.6 9.9"/><path d="M18.6 3.2v4.6M16.3 5.5h4.6" class="th"/>'),
+    reel: '<svg class="rico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5" fill="#fff"/><path d="M9.6 7.6v8.8l7-4.4z" fill="#161618"/></svg>',
+  };
   const frame = (k, extra = "") => '<div class="frame" style="--ar:' + PH[k][1] + '"><img src="' + PH[k][0] + '" alt="" decoding="async">' + extra + "</div>";
 
   /* ── timeline: everything a scene does on arrival can be finished with one tap ── */
@@ -237,8 +254,12 @@
     { id: "insta", bg: "insta", build: () => {
       const g = S.insta;
       return '<div class="stage"><p class="kicker">' + esc(g.kicker) + "</p>" +
-        '<div class="phone ig"><header><span class="back"></span><span class="halo-ring"><span class="avatar">' + esc(g.contact[0]) + "</span></span><div><b>" + esc(g.contact) + '</b><small class="status"> </small></div></header>' +
-        '<div class="thread"></div></div></div>'; } },
+        '<div class="phone igd"><header>' + IC.back + '<img class="hav" src="' + AV + '" alt="">' +
+          '<div class="who"><b>' + esc(g.name) + "</b><small>" + esc(g.handle) + "</small></div>" +
+          '<span class="hic">' + IC.vibe + IC.video + IC.flag + "</span></header>" +
+        '<div class="thread"><div class="flow"></div></div>' +
+        '<div class="composer"><span class="cam">' + IC.cam + '</span><span class="ph">' + esc(g.placeholder) + '</span><span class="cic">' + IC.mic + IC.gal + IC.stk + IC.plus + "</span></div>" +
+        "</div></div>"; } },
 
     { id: "verdict", bg: "verdict", build: () => {
       const v = S.verdict, last = v.items.length - 1;
@@ -272,7 +293,7 @@
         '<h2 class="serif big">' + esc(c.big) + "</h2>" +
         '<p class="after">' + esc(c.after) + "</p></div>"; } },
 
-    { id: "finale", bg: "night", sky: 0.5, build: () => {
+    { id: "finale", bg: "night", sky: 0.5, land: true, build: () => {
       const f = S.finale;
       return '<div class="stage"><div class="ask-block">' +
           '<h2 class="serif lead">' + esc(f.lead) + "</h2>" +
@@ -292,17 +313,17 @@
   /* ── colours: each scene has its own soft, slowly moving light ──── */
   const PAL = {
     dark:    { base: "#0A0A0F", b: ["#1C1733", "#0C1A2D", "#26140F", "#15132A"] },
-    warm:    { base: "#F8EADB", b: ["#FFCFA8", "#FFEFAA", "#FAC1D1", "#FFE0BC"], m: ["#FFB25E", "#FF8FB0", "#FFD45E"] },
-    paper:   { base: "#F6F0E7", b: ["#E3D5FB", "#FFEEA8", "#D2E8FF", "#FBD8E0"], m: ["#A98CFF", "#FFBC5E", "#7CBBFF"] },
-    cinema:  { base: "#12080A", b: ["#5E0D1D", "#300B26", "#62300C", "#26090F"], m: ["#FFD27A", "#FFAE92", "#FFEFC8"] },
-    chat:    { base: "#F3EEE8", b: ["#C7EED8", "#FFD8C4", "#E2D6FF", "#FFEFBF"], m: ["#5ED39A", "#FF9F7A", "#A98CFF"] },
-    sunset:  { base: "#FCE2D1", b: ["#FFB98F", "#F79DB3", "#D4BAF2", "#FFDC98"], m: ["#FF8E4F", "#FF6F98", "#FFC94F"] },
-    film:    { base: "#141011", b: ["#47290F", "#2C1419", "#33260F", "#201A2A"], m: ["#FFC478", "#FFE0AC"] },
-    mono:    { base: "#EEEDF3", b: ["#D5D8F6", "#F6DCE6", "#D7ECF1", "#F5EEDF"], m: ["#8E9BFF", "#FF92B8", "#6FC3D3"] },
-    insta:   { base: "#FDEFF4", b: ["#FFC4D9", "#DDCAFF", "#FFD8B5", "#FFCACA"], m: ["#FF6FA6", "#AE7CFF", "#FFA15E"] },
-    verdict: { base: "#FFF7E2", b: ["#FFE07E", "#FFCBAA", "#C6F0D0", "#FAD6EE"], m: ["#FFB82E", "#FF9070", "#55CC8A"] },
-    lab:     { base: "#EEF1FC", b: ["#CCDDFF", "#E2D0FF", "#C6F0E4", "#FFEDB8"], m: ["#6E9BFF", "#A47CFF", "#45CBA6"] },
-    match:   { base: "#FDEEF3", b: ["#FFC0D5", "#DACBFF", "#FFDCB8", "#CBE2FF"], m: ["#FF74A6", "#9C7AFF", "#FFA65E"] },
+    warm:    { base: "#F8EADB", b: ["#FFCFA8", "#FFEFAA", "#FAC1D1", "#FFE0BC"] },
+    paper:   { base: "#F6F0E7", b: ["#E3D5FB", "#FFEEA8", "#D2E8FF", "#FBD8E0"] },
+    cinema:  { base: "#12080A", b: ["#5E0D1D", "#300B26", "#62300C", "#26090F"] },
+    chat:    { base: "#F3EEE8", b: ["#C7EED8", "#FFD8C4", "#E2D6FF", "#FFEFBF"] },
+    sunset:  { base: "#FCE2D1", b: ["#FFB98F", "#F79DB3", "#D4BAF2", "#FFDC98"] },
+    film:    { base: "#141011", b: ["#47290F", "#2C1419", "#33260F", "#201A2A"] },
+    mono:    { base: "#EEEDF3", b: ["#D5D8F6", "#F6DCE6", "#D7ECF1", "#F5EEDF"] },
+    insta:   { base: "#FDEFF4", b: ["#FFC4D9", "#DDCAFF", "#FFD8B5", "#FFCACA"] },
+    verdict: { base: "#FFF7E2", b: ["#FFE07E", "#FFCBAA", "#C6F0D0", "#FAD6EE"] },
+    lab:     { base: "#EEF1FC", b: ["#CCDDFF", "#E2D0FF", "#C6F0E4", "#FFEDB8"] },
+    match:   { base: "#FDEEF3", b: ["#FFC0D5", "#DACBFF", "#FFDCB8", "#CBE2FF"] },
     night:   { base: "#060A1A", b: ["#162764", "#371B5C", "#0A375E", "#10143C"] },
   };
   const hexRGB = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
@@ -358,24 +379,23 @@
     return { set, draw, size, point(x, y) { ptr.tx = x / innerWidth; ptr.ty = y / innerHeight; } };
   })();
 
-  // glowing specks + soft bokeh in daylight scenes; stars at night
+  // the night sky: stars, and on the last page a Milky Way over dark hills
   const Field = (function () {
     const cv = $("#sky"), g = cv.getContext("2d");
     let w = 0, h = 0, dpr = 1;
-    let stars = [], specks = [], bokeh = [], mine = [], bursts = [];
-    let starA = 0, starT = 0, moteA = 0, pal = null, want = null;
+    let stars = [], mine = [], bursts = [];
+    let starA = 0, starT = 0, mwA = 0, mwT = 0, landA = 0, landT = 0;
     let bloomAt = -1, nextShoot = 0, shoot = null;
+    let mwc = null, landc = null, landY = 0, dirty = true;
     const cache = {};
-    function glow(col, soft) {
-      const key = col + (soft ? "s" : "g");
-      if (cache[key]) return cache[key];
+    function glow(col) {
+      if (cache[col]) return cache[col];
       const c = document.createElement("canvas"); c.width = c.height = 64;
       const x = c.getContext("2d"), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
       const [r, gg, b] = hexRGB(col), rgb = r + "," + gg + "," + b;
-      if (soft) { gr.addColorStop(0, "rgba(" + rgb + ",.9)"); gr.addColorStop(0.55, "rgba(" + rgb + ",.5)"); gr.addColorStop(0.8, "rgba(" + rgb + ",.16)"); gr.addColorStop(1, "rgba(" + rgb + ",0)"); }
-      else { gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.14, "rgba(" + rgb + ",.95)"); gr.addColorStop(0.4, "rgba(" + rgb + ",.28)"); gr.addColorStop(1, "rgba(" + rgb + ",0)"); }
+      gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.14, "rgba(" + rgb + ",.95)"); gr.addColorStop(0.4, "rgba(" + rgb + ",.28)"); gr.addColorStop(1, "rgba(" + rgb + ",0)");
       x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
-      return (cache[key] = c);
+      return (cache[col] = c);
     }
     function flare(col) {
       const key = col + "f";
@@ -394,7 +414,98 @@
     }
     const STARC = ["#DCE7FF", "#DCE7FF", "#FFFFFF", "#FFFFFF", "#9FC3FF", "#9FC3FF", "#FFD6EA", "#FFE6B0"];
     const MINEC = ["#BFD5FF", "#FFFFFF", "#FFD6EA", "#FFE6B0", "#9FC3FF"];
-    const speck = (any) => ({ x: Math.random() * w, y: any ? Math.random() * h : h + 12, r: rand(1, 2.6), v: rand(6, 16), sw: rand(6, 18), f: rand(0.2, 0.6), ph: rand(0, 6.28), a: rand(0.4, 0.95), tw: rand(1, 2.6), ci: (Math.random() * 3) | 0 });
+    const gauss = () => (Math.random() + Math.random() + Math.random() + Math.random() - 2) * 1.22;
+
+    // painted once per screen size: the Milky Way band, and the hills with the horizon glow
+    function paint() {
+      dirty = false;
+      const q = dpr, W = Math.round(w * q), H = Math.round(h * q);
+      mwc = mwc || document.createElement("canvas");
+      mwc.width = W; mwc.height = H;
+      const m = mwc.getContext("2d");
+      m.setTransform(q, 0, 0, q, 0, 0);
+      const D = Math.hypot(w, h), sig = Math.max(70, D * 0.085);
+      const ang = -Math.atan2(h * 0.95, w * 1.1), ux = Math.cos(ang), uy = Math.sin(ang), nx = -uy, ny = ux;
+      const cx = w * 0.5, cy = h * 0.46;
+      const P = (t, o) => [cx + ux * t + nx * o, cy + uy * t + ny * o];
+      const blob = (x, y, r, rgb, a, sx = 1) => {
+        m.save(); m.translate(x, y); m.rotate(ang); m.scale(sx, 1);
+        const gr = m.createRadialGradient(0, 0, 0, 0, 0, r);
+        gr.addColorStop(0, "rgba(" + rgb + "," + a + ")"); gr.addColorStop(0.45, "rgba(" + rgb + "," + a * 0.45 + ")"); gr.addColorStop(1, "rgba(" + rgb + ",0)");
+        m.fillStyle = gr; m.fillRect(-r, -r, r * 2, r * 2); m.restore();
+      };
+      m.globalCompositeOperation = "lighter";
+      // soft glow along the band, blue and violet with a little pink
+      const COLS = ["120,150,255", "150,120,255", "100,170,255", "255,140,205", "170,140,255"];
+      for (let i = 0; i < 46; i++) {
+        const t = (i / 45 - 0.5) * D * 1.25, [x, y] = P(t, gauss() * sig * 0.35);
+        blob(x, y, sig * rand(1.1, 2), COLS[i % COLS.length], rand(0.05, 0.085), rand(1.4, 2.4));
+      }
+      // the brighter heart of the galaxy, low on one side
+      const [bx, by] = P(-D * 0.2, sig * 0.1);
+      blob(bx, by, sig * 2.6, "255,205,225", 0.12, 2.2);
+      blob(bx, by, sig * 1.3, "255,232,240", 0.1, 1.8);
+      // thousands of faint stars packed into the band
+      const n = Math.round(Math.min(9000, (w * h) / 85));
+      for (let i = 0; i < n; i++) {
+        const t = (Math.random() - 0.5) * D * 1.3, o = gauss() * sig * (0.55 + 0.25 * Math.random());
+        const [x, y] = P(t, o);
+        if (x < -2 || y < -2 || x > w + 2 || y > h + 2) continue;
+        const core = Math.exp(-((o / sig) ** 2));
+        m.globalAlpha = rand(0.18, 0.75) * (0.45 + 0.55 * core);
+        m.fillStyle = Math.random() < 0.8 ? "#E8EEFF" : Math.random() < 0.5 ? "#FFE2EE" : "#BFD3FF";
+        const r = Math.random() < 0.94 ? rand(0.3, 0.7) : rand(0.7, 1.15);
+        m.fillRect(x - r, y - r, r * 2, r * 2);
+      }
+      m.globalAlpha = 1;
+      // dark dust lanes split the band, the way the real one looks
+      m.globalCompositeOperation = "destination-out";
+      for (let i = 0; i < 30; i++) {
+        const t = (i / 29 - 0.5) * D * 1.1, wob = Math.sin(i * 0.7) * sig * 0.22 + sig * 0.12;
+        const [x, y] = P(t, wob + gauss() * sig * 0.08);
+        blob(x, y, sig * rand(0.32, 0.6), "0,0,0", rand(0.35, 0.6), rand(2, 3.2));
+      }
+      m.globalCompositeOperation = "source-over";
+
+      // hills: two dark ridges, a soft glow behind them, a few small pines
+      landY = Math.round(h * 0.5);
+      const LH = h - landY;
+      landc = landc || document.createElement("canvas");
+      landc.width = W; landc.height = Math.round(LH * q);
+      const l = landc.getContext("2d");
+      l.setTransform(q, 0, 0, q, 0, 0);
+      const port = h > w, base = port ? h * 0.875 : h * 0.9;
+      const amp = Math.min(h * 0.035, 34), top = base - amp * 2.6 - landY;
+      // a soft pink-violet glow that sits on the ridge line and fades up into the sky
+      const hz = l.createLinearGradient(0, top + amp * 1.6, 0, 0);
+      hz.addColorStop(0, "rgba(255,150,200,.34)"); hz.addColorStop(0.18, "rgba(205,140,255,.2)"); hz.addColorStop(0.5, "rgba(120,130,255,.06)"); hz.addColorStop(1, "rgba(90,110,255,0)");
+      l.fillStyle = hz; l.fillRect(0, 0, w, LH);
+      const ridge = (y0, amp, f, ph, col) => {
+        const pts = [];
+        l.beginPath(); l.moveTo(0, LH);
+        for (let x = 0; x <= w + 8; x += 6) {
+          const y = y0 - landY + amp * (Math.sin(x * f + ph) * 0.6 + Math.sin(x * f * 2.3 + ph * 1.7) * 0.28 + Math.sin(x * f * 5.1 + ph * 0.3) * 0.12);
+          pts.push([x, y]); l.lineTo(x, y);
+        }
+        l.lineTo(w + 8, LH); l.closePath(); l.fillStyle = col; l.fill();
+        return pts;
+      };
+      ridge(base - amp * 1.4, amp * 1.15, 2.6 / Math.max(w, 400), 1.3, "#141B46");
+      const front = ridge(base + amp * 0.5, amp, 3.7 / Math.max(w, 400), 4.1, "#060818");
+      // pines along the near ridge, in one small group
+      const gx = w * (port ? 0.78 : 0.8), k = Math.min(1, w / 500) * 0.4 + 0.6;
+      l.fillStyle = "#060818";
+      [[-34, 0.55], [-21, 0.8], [-9, 1], [3, 0.72], [14, 0.9], [27, 0.6], [44, 0.45]].forEach(([dx, s]) => {
+        const x = gx + dx * k, p = front[Math.max(0, Math.min(front.length - 1, Math.round(x / 6)))], th = 30 * s * k, tw = th * 0.36;
+        const y = p[1] + 2;
+        l.beginPath(); l.moveTo(x, y - th);
+        for (let j = 1; j <= 4; j++) { const yy = y - th + (th * j) / 4.3, ww = (tw * j) / 4; l.lineTo(x + ww, yy); l.lineTo(x + ww * 0.45, yy - th * 0.03); }
+        l.lineTo(x + tw * 0.12, y); l.lineTo(x - tw * 0.12, y);
+        for (let j = 4; j >= 1; j--) { const yy = y - th + (th * j) / 4.3, ww = (tw * j) / 4; l.lineTo(x - ww * 0.45, yy - th * 0.03); l.lineTo(x - ww, yy); }
+        l.closePath(); l.fill();
+      });
+    }
+
     function size() {
       const nw = innerWidth, nh = innerHeight;
       const regen = !w || Math.abs(nw - w) > 80 || Math.abs(nh - h) > 160;
@@ -403,45 +514,30 @@
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (!regen) return;
+      dirty = true;
       const area = w * h;
       stars = Array.from({ length: Math.round(Math.min(380, area / 2300)) }, () => {
         const q = Math.random();
         return { x: Math.random() * w, y: Math.random() * h, r: q < 0.66 ? rand(0.45, 1.2) : q < 0.9 ? rand(1.2, 2) : rand(2, 3.4),
           a: rand(0.45, 1), tw: rand(0.5, 2), ph: rand(0, 6.28), d: rand(0, 2400), c: STARC[(Math.random() * STARC.length) | 0] };
       });
-      specks = Array.from({ length: Math.round(Math.min(60, area / 9000)) }, () => speck(true));
-      bokeh = Array.from({ length: Math.round(Math.min(12, 4 + area / 90000)) }, () => ({
-        x: Math.random() * w, y: Math.random() * h, r: rand(26, 72), vx: rand(-5, 5), vy: rand(-7, -2), a: rand(0.1, 0.22), ph: rand(0, 6.28), ci: (Math.random() * 3) | 0 }));
     }
     function draw(tt, dt) {
       if (!w) size();
       const e = 1 - Math.exp(-dt / 600);
       starA += (starT - starA) * e;
-      if (want !== pal) { moteA += (0 - moteA) * (1 - Math.exp(-dt / 220)); if (moteA < 0.03) pal = want; }
-      else moteA += ((pal ? 1 : 0) - moteA) * e;
+      mwA += (mwT - mwA) * (1 - Math.exp(-dt / (mwT > mwA ? 1400 : 500)));
+      landA += (landT - landA) * (1 - Math.exp(-dt / 700));
       g.clearRect(0, 0, w, h);
+      if (starA <= 0.01 && mwA <= 0.01 && landA <= 0.01) return;
+      if ((mwA > 0.01 || landA > 0.01) && dirty) paint();
       const sec = tt / 1000, dts = RM ? 0 : dt / 1000;
-      if (pal && moteA > 0.01) {
-        for (const b of bokeh) {
-          b.x += b.vx * dts; b.y += b.vy * dts;
-          if (b.y < -b.r) { b.y = h + b.r; b.x = Math.random() * w; }
-          if (b.x < -b.r) b.x = w + b.r; else if (b.x > w + b.r) b.x = -b.r;
-          g.globalAlpha = moteA * b.a * (RM ? 1 : 0.75 + 0.25 * Math.sin(sec * 0.6 + b.ph));
-          g.drawImage(glow(pal[b.ci % pal.length], true), b.x - b.r, b.y - b.r, b.r * 2, b.r * 2);
-        }
-        for (const s of specks) {
-          s.y -= s.v * dts;
-          if (s.y < -12) Object.assign(s, speck(false));
-          const x = s.x + (RM ? 0 : Math.sin(sec * s.f + s.ph) * s.sw);
-          const a = moteA * s.a * (RM ? 1 : 0.55 + 0.45 * Math.sin(sec * s.tw + s.ph));
-          if (a < 0.02) continue;
-          g.globalAlpha = a;
-          const R = s.r * 6;
-          g.drawImage(glow(pal[s.ci % pal.length]), x - R, s.y - R, R * 2, R * 2);
-        }
+      if (mwA > 0.01) {
+        g.globalAlpha = Math.min(1, mwA) * (RM ? 1 : 0.93 + 0.07 * Math.sin(sec * 0.35));
+        g.drawImage(mwc, 0, 0, w, h);
       }
+      const bloomed = bloomAt >= 0;
       if (starA > 0.01) {
-        const bloomed = bloomAt >= 0;
         for (const s of stars) {
           if (bloomed && !RM) { s.x -= dts * s.r * 2.4; if (s.x < -6) s.x = w + 6; }
           const k = bloomed ? 0.45 + 0.55 * Math.min(1, Math.max(0, (tt - bloomAt - s.d) / 900)) : 0.45;
@@ -451,29 +547,6 @@
           else if (s.r > 1.15) { g.globalAlpha = a * 0.65; const R = s.r * 6.5; g.drawImage(glow(s.c), s.x - R, s.y - R, R * 2, R * 2); }
           g.globalAlpha = a; g.fillStyle = s.c;
           g.beginPath(); g.arc(s.x, s.y, s.r * 0.8, 0, 6.283); g.fill();
-        }
-        // her constellation
-        g.lineWidth = 1.3;
-        for (let i = 0; i < mine.length; i++) {
-          const m = mine[i], age = Math.max(0, Math.min(1, (tt - m.t) / 600));
-          if (i > 0) {
-            const p = mine[i - 1];
-            g.globalAlpha = 0.45 * age; g.strokeStyle = "#B9CFFF";
-            g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x + (m.x - p.x) * age, p.y + (m.y - p.y) * age); g.stroke();
-          }
-          const pulse = RM ? 1 : 1 + 0.14 * Math.sin(sec * 2 + i);
-          const R = 46 * age * pulse;
-          g.save(); g.translate(m.x, m.y); g.rotate(RM ? 0 : sec * 0.25 + i);
-          g.globalAlpha = 1; g.drawImage(flare(m.c), -R, -R, R * 2, R * 2);
-          g.restore();
-          g.fillStyle = "#fff"; g.beginPath(); g.arc(m.x, m.y, 3 * age, 0, 6.283); g.fill();
-        }
-        for (let i = bursts.length - 1; i >= 0; i--) {
-          const b = bursts[i], k = (tt - b.t) / 900;
-          if (k >= 1) { bursts.splice(i, 1); continue; }
-          const ease = 1 - Math.pow(1 - k, 3);
-          g.globalAlpha = (1 - k) * 0.7; g.strokeStyle = "#CFE0FF"; g.lineWidth = 1.6;
-          g.beginPath(); g.arc(b.x, b.y, 6 + 74 * ease, 0, 6.283); g.stroke();
         }
         // now and then, a shooting star
         if (bloomed && !RM) {
@@ -492,13 +565,40 @@
           }
         }
       }
+      if (landA > 0.01) {
+        g.globalAlpha = Math.min(1, landA);
+        g.drawImage(landc, 0, landY, w, h - landY);
+      }
+      // her constellation, always on top
+      g.lineWidth = 1.3;
+      for (let i = 0; i < mine.length; i++) {
+        const m = mine[i], age = Math.max(0, Math.min(1, (tt - m.t) / 600));
+        if (i > 0) {
+          const p = mine[i - 1];
+          g.globalAlpha = 0.45 * age; g.strokeStyle = "#B9CFFF";
+          g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x + (m.x - p.x) * age, p.y + (m.y - p.y) * age); g.stroke();
+        }
+        const pulse = RM ? 1 : 1 + 0.14 * Math.sin(sec * 2 + i);
+        const R = 46 * age * pulse;
+        g.save(); g.translate(m.x, m.y); g.rotate(RM ? 0 : sec * 0.25 + i);
+        g.globalAlpha = 1; g.drawImage(flare(m.c), -R, -R, R * 2, R * 2);
+        g.restore();
+        g.fillStyle = "#fff"; g.beginPath(); g.arc(m.x, m.y, 3 * age, 0, 6.283); g.fill();
+      }
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const b = bursts[i], k = (tt - b.t) / 900;
+        if (k >= 1) { bursts.splice(i, 1); continue; }
+        const ease = 1 - Math.pow(1 - k, 3);
+        g.globalAlpha = (1 - k) * 0.7; g.strokeStyle = "#CFE0FF"; g.lineWidth = 1.6;
+        g.beginPath(); g.arc(b.x, b.y, 6 + 74 * ease, 0, 6.283); g.stroke();
+      }
       g.globalAlpha = 1;
     }
     return {
       size, draw,
-      stars(op) { starT = op; },
-      motes(m) { want = m || null; },
-      bloom() { bloomAt = performance.now(); nextShoot = bloomAt + 2000; starT = 1; },
+      // op: how bright the stars are; land: hills + a faint Milky Way (the last page)
+      stars(op, land) { starT = op; landT = land ? 1 : 0; mwT = land ? (bloomAt >= 0 ? 1 : 0.28) : 0; },
+      bloom() { bloomAt = performance.now(); nextShoot = bloomAt + 2000; starT = 1; mwT = 1; },
       unbloom() { bloomAt = -1; mine = []; bursts = []; },
       add(x, y) {
         const now = performance.now();
@@ -663,9 +763,7 @@
     insta(el) {
       fade($(".kicker", el), 0);
       A($(".phone", el), [{ opacity: 0, transform: "translateY(40px) scale(.97)" }, { opacity: 1, transform: "none" }], { duration: 1000, delay: 150 });
-      const g = S.insta;
-      const reel = '<div class="reel"><p lang="hi">' + esc(g.reel) + '</p><span class="play"></span><span class="rl"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5 H21 M8.5 3 L11 8.5 M14 3 L16.5 8.5"/><path class="tri" d="M10 12 L15 15 L10 18 Z"/></svg>' + esc(g.reelLabel) + "</span></div>";
-      chat(el, reel, "reel", g.replies.map((r) => ["them", r]), 0);
+      inbox(el, S.insta);
     },
     verdict(el) {
       rise($(".kicker2", el), 0, 50, 900);
@@ -791,6 +889,55 @@
     });
   }
 
+  /* page 9: her real Instagram inbox, replayed. New messages push the old ones up, like a real chat. */
+  function inbox(el, g) {
+    const flow = $(".flow", el);
+    const thumb = (big) => '<div class="rthumb' + (big ? " big" : " mini") + '"><img src="' + REEL + '" alt="">' +
+      '<p class="rcap">' + esc(g.reel) + "</p>" + (big ? '<span class="rplay"></span>' : "") + IC.reel + "</div>";
+    let lastThem = null;
+    // add (or swap in) a row and glide the thread up by exactly the height it gained
+    const put = (html, cls, swap) => {
+      const h0 = flow.offsetHeight;
+      const row = document.createElement("div");
+      row.className = "row " + cls;
+      row.innerHTML = html;
+      if (swap) swap.replaceWith(row); else flow.appendChild(row);
+      const d = flow.offsetHeight - h0;
+      if (d > 0) A(flow, [{ transform: "translateY(" + d + "px)" }, { transform: "none" }], { duration: 460, easing: EXPO, fill: "none" });
+      A($(".col, .rthumb.big", row) || row, [{ opacity: 0, transform: "translateY(10px) scale(.92)" }, { opacity: 1, transform: "none" }], { duration: 480, easing: SPRING });
+      return row;
+    };
+    // her rows: the avatar sits by the newest bubble of a run, like Instagram does it
+    const them = (inner, extra, swap) => {
+      if (lastThem && !swap && !lastThem.classList.contains("rx-row")) lastThem.classList.add("cont");
+      const row = put('<img class="av" src="' + AV + '" alt=""><div class="col">' + inner + "</div>", "them " + extra, swap);
+      lastThem = row;
+      return row;
+    };
+    at(700, () => {
+      const row = put('<div class="rbtns"><span>' + IC.send + "</span><span>" + IC.cut + "</span></div>" + thumb(true), "me");
+      fade($(".rbtns", row), 350);
+      Sound.pop();
+    });
+    let T = 1900;
+    g.replies.forEach((m, i) => {
+      let typing;
+      at(T, () => { typing = them('<div class="bwrap"><div class="bub typing"><i></i><i></i><i></i></div></div>', ""); });
+      T += Math.min(2200, 900 + m.text.length * 12);
+      at(T, () => {
+        const head = i === 0 ? '<div class="rep"><small>' + esc(g.replied) + '</small><div class="quote">' + thumb(false) + "</div></div>" : "";
+        const row = them(head + '<div class="bwrap"><div class="bub">' + esc(m.text) + "</div>" + (m.react ? '<span class="rx">' + m.react + "</span>" : "") + "</div>",
+          m.react ? "rx-row" : "", typing);
+        Sound.pop();
+        if (m.react) at(750, () => {
+          A($(".rx", row), [{ opacity: 0, transform: "scale(0)" }, { opacity: 1, transform: "scale(1.25)", offset: 0.6 }, { opacity: 1, transform: "none" }], { duration: 520, easing: "ease-out" });
+          Sound.tick(0.12, 2600);
+        });
+      });
+      T += m.react ? 1900 : 1100;
+    });
+  }
+
   /* ── start: the arrow, the light switch, the bulb ────────────────── */
   function drawArrow(el, still) {
     const stage = $(".stage", el), svg = $(".arrow", el), ask = $(".ask", el), tgs = $(".tgl svg", el);
@@ -888,7 +1035,6 @@
     document.body.dataset.bg = bg;
     $('meta[name="theme-color"]').content = PAL[bg].base;
     Aura.set(PAL[bg]);
-    Field.motes(PAL[bg].m);
   }
   const count = $("#count"), hint = $("#hint");
   const label = (i) => String(i + 1).padStart(2, "0") + "/" + String(N).padStart(2, "0");
@@ -922,7 +1068,7 @@
     setBg(to.bg);
     document.body.classList.toggle("ceiling", !!to.ceiling);
     if (to.id !== "finale") Field.unbloom();
-    Field.stars(to.sky || 0);
+    Field.stars(to.sky || 0, to.land);
     to.el.innerHTML = to.build();
     to.el.classList.add("on");
     count.textContent = label(i);
@@ -996,7 +1142,7 @@
   const first = SCENES[cur];
   setBg(first.bg);
   document.body.classList.toggle("ceiling", !!first.ceiling);
-  Field.stars(first.sky || 0);
+  Field.stars(first.sky || 0, first.land);
   first.el.innerHTML = first.build();
   first.el.classList.add("on");
   count.textContent = label(cur);
